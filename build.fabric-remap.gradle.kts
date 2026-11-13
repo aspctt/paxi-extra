@@ -3,6 +3,8 @@ plugins {
     id("maven-publish")
     id("net.fabricmc.fabric-loom-remap") version "1.17.20"
     id("idea")
+    // No version: settings.gradle.kts declares it, for the reason given there
+    id("me.modmuss50.mod-publish-plugin")
 }
 
 apply(from = rootProject.file("common.gradle.kts"))

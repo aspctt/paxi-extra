@@ -10,6 +10,12 @@ pluginManagement {
 plugins {
     id("dev.kikugie.stonecutter") version "0.9.8"
     id("org.gradle.toolchains.foojay-resolver-convention") version "1.0.0"
+    // Versioned here and applied bare in the root and each loader's build script, so the whole build shares
+    // one copy of the plugin. Each target hands the root's GitHub task to parent(), which casts it to the
+    // plugin's own task class, and that cast fails against a second copy loaded separately. Declaring it
+    // in settings rather than the root build script also lets common.gradle.kts use its classes: a script
+    // applied with apply(from) cannot see plugins from any project's plugins block.
+    id("me.modmuss50.mod-publish-plugin") version "2.2.1" apply false
 }
 
 
@@ -21,6 +27,9 @@ stonecutter {
         //
         // The node name carries the loader and the value is the Minecraft version it builds against, so
         // one source tree serves all four and the loader is readable from the target you are on.
+        //
+        // Listed oldest Minecraft version first, NeoForge before Fabric within a version, which is also the
+        // order publishMods uploads them in on each platform.
         version("1.21.1-neoforge", "1.21.1")
         version("1.21.1-fabric", "1.21.1")
         version("26.1-neoforge", "26.1.2")
