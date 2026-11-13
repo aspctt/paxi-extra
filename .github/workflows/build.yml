@@ -22,6 +22,9 @@ jobs:
             21
             25
           distribution: 'temurin'
+      # Git keeps gradlew without its execute bit in this repository.
+      - name: make gradle wrapper executable
+        run: chmod +x gradlew
       - name: build
         run: ./gradlew buildAll --stacktrace
       - name: capture build artifacts
