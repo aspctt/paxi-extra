@@ -58,6 +58,6 @@ public final class PaxiExtraPacks {
         List<Pack> children = original.getChildren();
         return children.isEmpty() ? copy : copy.withChildren(children);
         //?} else
-        /*return copy;*/
+        //return copy;
     }
 }
