@@ -24,19 +24,19 @@
 
 ## Description
 
-This is an addon for [Paxi](https://modrinth.com/mod/paxi), serving five purposes:
+Paxi Extra is an addon for [Paxi](https://modrinth.com/mod/paxi) that puts the load order files fully in charge of which packs load and where they sit. It does five things:
 
-- Making it possible to use Paxi for built-in resource packs and data packs added by mods <sub>(See [#27](https://github.com/YUNG-GANG/Paxi/issues/27))</sub>
-- Restricting Paxi from auto-loading packs in `config -> paxi -> resourcepacks` and `datapacks` if they're not listed in `resourcepack_load_order.json` or `datapack_load_order.json`
-- Letting Paxi generate the datapack folder and JSON file on start-up instead of after world generation
-- Adding a `--user--` flag which lets you decide where your own packs go, handy if you want the packs you picked yourself to sit above the Paxi ones, or anywhere else you like
-- Removing the reorder arrows from packs Paxi loads, since the load order decides where those sit and a pack dragged up or down just snaps back
+- Lets Paxi load and order the built-in resource packs and data packs that mods add, which [Paxi #27](https://github.com/YUNG-GANG/Paxi/issues/27) asks for
+- Stops Paxi from loading packs in `config/paxi/resourcepacks` and `config/paxi/datapacks` unless `resourcepack_load_order.json` or `datapack_load_order.json` lists them
+- Creates the datapack folder and `datapack_load_order.json` at startup rather than when the first world loads, so a fresh instance has both ready to edit
+- Adds a `--user--` entry that marks where the packs you picked yourself go, whether that is above the Paxi ones, under them or somewhere in between
+- Removes the reorder arrows from packs Paxi loads, since the load order decides where those sit and a dragged pack just snaps back
 
-This is a port of [Paxi Plus](https://modrinth.com/mod/paxiplus) by Lancet_, renamed to keep the two projects apart.
+Paxi Extra is a port of [Paxi Plus](https://modrinth.com/mod/paxiplus) by Lancet_, renamed to keep the two projects apart.
 
-## How to use?
+## How to use
 
-Write the packs you want, in the order you want them, and nothing else gets force-loaded:
+List the packs you want in the order you want them, and nothing else gets force-loaded. A `resourcepack_load_order.json` in `config/paxi/` could look like this:
 
 ```json
 {
@@ -49,49 +49,52 @@ Write the packs you want, in the order you want them, and nothing else gets forc
 }
 ```
 
-Later in the list wins. Anything above `--user--` sits under the packs you picked yourself, anything below it sits on top of them. Leave `--user--` out and everything stays on top, the way Paxi normally does it.
+Later in the list wins. Anything above `--user--` sits under the packs you picked yourself, while anything below it sits on top of them. Leave `--user--` out and everything stays on top, the way Paxi normally does it.
 
-For the built-in pack support you need the ID of the pack. You can check the mod's source, guess it, or use [Resource Pack Overrides](https://modrinth.com/mod/resource-pack-overrides) and hold **D** on the resource pack screen to see the IDs of every pack. You can order `fabric` and `mod_resources` too, if you want all the mod assets to sit at a particular spot in the stack.
+A built-in pack is listed by its ID, like `mod/somemod` above. You can find it in the mod's source, guess it or install [Resource Pack Overrides](https://modrinth.com/mod/resource-pack-overrides) and hold **D** on the resource pack screen to see the ID of every pack. `fabric` and `mod_resources` can be ordered too, if you want every mod's assets at one spot in the stack.
 
-**It is NOT required to load `fabric` and other built-in packs with Paxi, it's there as an optional feature.**
+**Listing `fabric` and other built-in packs is optional.** One you leave out of the load order loads the way it always has.
 
-Loading packs from anywhere in your instance rather than only Paxi's own folder already works, since Paxi itself has done that since 1.21. Keeping your packs in the normal `resourcepacks` folder also means Modrinth recognises them, so a modpack that includes them gets credited properly.
+Paxi has loaded packs from anywhere in your instance on its own since 1.21, so Paxi Extra adds nothing there. Your packs can stay in the normal `resourcepacks` folder, where Modrinth recognises them and a modpack that includes them gets credited properly.
 
 ## Installation
 
-Place the JAR in your `mods` folder, along with its dependencies below. Load order files live in `config/paxi/`.
+Put the jar in your `mods` folder along with the dependencies below. The load order files live in `config/paxi/`.
 
 ## Dependencies
 
 * Minecraft 1.21.1, or 26.1 through 26.1.2
-* NeoForge 21.1.0 or newer (1.21.1), 26.1.2.75 or newer (26.1), **or** Fabric Loader 0.16.0 or newer
+* NeoForge 21.1.0 or newer on 1.21.1, or 26.1.2.75 or newer on 26.1
+* Fabric Loader 0.16.0 or newer, if you play on Fabric instead
 * [Paxi](https://modrinth.com/mod/paxi)
 * [YUNG's API](https://modrinth.com/mod/yungs-api), which Paxi already requires
 
-The jar name says which loader it is built for: `PaxiExtra-<version>+<minecraft version>-<loader>.jar`.
+Each jar is named `PaxiExtra-<version>+<minecraft version>-<loader>.jar`, so the name tells you which Minecraft version and loader it is for.
 
 ## Releasing
 
-`./gradlew publishMods` uploads every target with its sources jar to Modrinth and CurseForge, and creates one GitHub release for the version with the main jars attached, using [mod-publish-plugin](https://modmuss50.github.io/mod-publish-plugin/). Each platform gets the targets one at a time, from the oldest Minecraft version to the newest, NeoForge before Fabric within a version. The notes come from the version's section of `CHANGELOG.md`, and the portals list each jar for the Minecraft versions in `release_minecraft_versions`.
+`./gradlew publishMods` uploads every target with its sources jar to Modrinth and CurseForge, and creates one GitHub release for the version with the main jars attached, using [mod-publish-plugin](https://modmuss50.github.io/mod-publish-plugin/). Each platform gets the targets one at a time, oldest Minecraft version first and NeoForge before Fabric within a version. The notes come from the version's section of `CHANGELOG.md`, and each jar is listed on the portals for the Minecraft versions in its target's `release_minecraft_versions`.
 
-Releases normally go out through the Release workflow in the Actions tab, started by hand with Run workflow. Push the version's tag first: the workflow refuses to run unless the tag exists and marks the commit it is building. Ticking "dry run" shows what would be uploaded without sending anything. It reads `MODRINTH_TOKEN`, a Modrinth personal access token that can create, read and write versions, and `CURSEFORGE_TOKEN`, a CurseForge API token, from the repository's Actions secrets, and uses the workflow's own token for GitHub.
+Releases normally go out through the Release workflow in the Actions tab. To release 1.2.2, set `mod_version=1.2.2` in `gradle.properties`, add a `## [1.2.2]` section to `CHANGELOG.md` and commit, then tag that commit `1.2.2` and push the tag. The workflow refuses to run unless the tag exists and marks the commit it is building. Start it with Run workflow, and tick the dry run box first if you want to see what would be uploaded without sending anything.
 
-To publish from a local machine instead, set those two tokens and a `GITHUB_TOKEN` that can write the repository's contents as environment variables, then run `./gradlew publishMods`. With any of the three missing the run is a dry run, which uploads nothing and writes what it would have sent under each project's `build/publishMods`.
+The workflow reads `MODRINTH_TOKEN` and `CURSEFORGE_TOKEN` from the repository's Actions secrets and uses its own token for GitHub. The Modrinth one is a personal access token that can create, read and write versions, and the CurseForge one is an API token.
+
+To publish from your own machine instead, set those two tokens and a `GITHUB_TOKEN` that can write the repository's contents as environment variables, then run `./gradlew publishMods`. With any of the three missing, the run is a dry run that uploads nothing and writes what it would have sent under each project's `build/publishMods`.
 
 ## Licensing
 
-Paxi Extra is licensed under the **GNU Lesser General Public License v3.0**, the same licence as the mod it is ported from. The full terms are in [LICENSE](./LICENSE).
+Paxi Extra is licensed under the **GNU Lesser General Public License v3.0**, like the mod it is ported from. The full terms are in [LICENSE](./LICENSE).
 
 ## Credits
 
 ### Core
 
-* Lancet_ - original mod
-* Fyoncle - contributor to the original
-* aspctt - this port
+* Lancet_, who made the original mod
+* Fyoncle, who contributed to the original
+* aspctt, who made this port
 
 ### Built on
 
-* [Paxi](https://github.com/YUNG-GANG/Paxi) by YUNGNICKYOUNG - LGPL-3.0
-* [NeoForge](https://neoforged.net/) and [Fabric](https://fabricmc.net/) - mod loaders
-* [Stonecutter](https://github.com/kikugie/stonecutter) - multi-loader, multi-version build
+* [Paxi](https://github.com/YUNG-GANG/Paxi) by YUNGNICKYOUNG, under LGPL-3.0
+* [NeoForge](https://neoforged.net/) and [Fabric](https://fabricmc.net/), the two mod loaders
+* [Stonecutter](https://github.com/kikugie/stonecutter), which builds every loader and Minecraft version from one source

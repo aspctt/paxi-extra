@@ -8,19 +8,19 @@
 
 <p align="center" style="text-align: center;"><a href="https://github.com/aspctt/paxi-extra"><img alt="Available on GitHub" src="https://cdn.jsdelivr.net/npm/@intergrav/devins-badges@3/assets/compact-minimal/available/github_vector.svg"></a> <a href="https://modrinth.com/mod/paxi-extra"><img alt="Available on Modrinth" src="https://cdn.jsdelivr.net/npm/@intergrav/devins-badges@3/assets/compact-minimal/available/modrinth_vector.svg"></a> <a href="https://www.curseforge.com/minecraft/mc-mods/paxi-extra"><img alt="Available on CurseForge" src="https://cdn.jsdelivr.net/npm/@intergrav/devins-badges@3/assets/compact-minimal/available/curseforge_vector.svg"></a></p>
 
-This is an addon for [Paxi](https://modrinth.com/mod/paxi), serving five purposes:
+Paxi Extra is an addon for [Paxi](https://modrinth.com/mod/paxi) that puts the load order files fully in charge of which packs load and where they sit. It does five things:
 
-- Making it possible to use Paxi for built-in resource packs and data packs added by mods <sub>(See [#27](https://github.com/YUNG-GANG/Paxi/issues/27))</sub>
-- Restricting Paxi from auto-loading packs in `config -> paxi -> resourcepacks` and `datapacks` if they're not listed in `resourcepack_load_order.json` or `datapack_load_order.json`
-- Letting Paxi generate the datapack folder and JSON file on start-up instead of after world generation
-- Adding a `--user--` flag which lets you decide where your own packs go, handy if you want the packs you picked yourself to sit above the Paxi ones, or anywhere else you like
-- Removing the reorder arrows from packs Paxi loads, since the load order decides where those sit and a pack dragged up or down just snaps back
+- Lets Paxi load and order the built-in resource packs and data packs that mods add, which [Paxi #27](https://github.com/YUNG-GANG/Paxi/issues/27) asks for
+- Stops Paxi from loading packs in `config/paxi/resourcepacks` and `config/paxi/datapacks` unless `resourcepack_load_order.json` or `datapack_load_order.json` lists them
+- Creates the datapack folder and `datapack_load_order.json` at startup rather than when the first world loads, so a fresh instance has both ready to edit
+- Adds a `--user--` entry that marks where the packs you picked yourself go, whether that is above the Paxi ones, under them or somewhere in between
+- Removes the reorder arrows from packs Paxi loads, since the load order decides where those sit and a dragged pack just snaps back
 
 #
 
-### <p align="center" style="text-align: center;">How to use?</p>
+### <p align="center" style="text-align: center;">How to use</p>
 
-Write the packs you want, in the order you want them, and nothing else gets force-loaded:
+List the packs you want in the order you want them, and nothing else gets force-loaded. A `resourcepack_load_order.json` in `config/paxi/` could look like this:
 
 ```json
 {
@@ -33,22 +33,22 @@ Write the packs you want, in the order you want them, and nothing else gets forc
 }
 ```
 
-Later in the list wins. Anything above `--user--` sits under the packs you picked yourself, anything below it sits on top of them. Leave `--user--` out and everything stays on top, the way Paxi normally does it.
+Later in the list wins. Anything above `--user--` sits under the packs you picked yourself, while anything below it sits on top of them. Leave `--user--` out and everything stays on top, the way Paxi normally does it.
 
-For the built-in pack support you need the ID of the pack. You can check the mod's source, guess it, or use [Resource Pack Overrides](https://modrinth.com/mod/resource-pack-overrides) and hold **D** on the resource pack screen to see the IDs of every pack. You can order `fabric` and `mod_resources` too, if you want all the mod assets to sit at a particular spot in the stack.
+A built-in pack is listed by its ID, like `mod/somemod` above. You can find it in the mod's source, guess it or install [Resource Pack Overrides](https://modrinth.com/mod/resource-pack-overrides) and hold **D** on the resource pack screen to see the ID of every pack. `fabric` and `mod_resources` can be ordered too, if you want every mod's assets at one spot in the stack.
 
-**It is NOT required to load `fabric` and other built-in packs with Paxi, it's there as an optional feature.**
+**Listing `fabric` and other built-in packs is optional.** One you leave out of the load order loads the way it always has.
 
-Loading packs from anywhere in your instance rather than only Paxi's own folder already works, since Paxi itself has done that since 1.21. Keeping your packs in the normal `resourcepacks` folder also means Modrinth recognises them, so a modpack that includes them gets credited properly.
+Paxi has loaded packs from anywhere in your instance on its own since 1.21, so Paxi Extra adds nothing there. Your packs can stay in the normal `resourcepacks` folder, where Modrinth recognises them and a modpack that includes them gets credited properly.
 
 ### Requirements
 
-Minecraft 1.21.1 or 26.1 through 26.1.2, on either NeoForge or Fabric, with [Paxi](https://modrinth.com/mod/paxi) and [YUNG's API](https://modrinth.com/mod/yungs-api) installed. Paxi already requires YUNG's API. Grab the file matching your loader: the jar name ends in `-neoforge` or `-fabric`.
+Paxi Extra runs on Minecraft 1.21.1 and 26.1 through 26.1.2, with NeoForge or Fabric. It needs [Paxi](https://modrinth.com/mod/paxi) and [YUNG's API](https://modrinth.com/mod/yungs-api), which Paxi needs anyway. Each jar name ends in `-neoforge` or `-fabric`, so pick the one for your loader.
 
 ### License
 
-Paxi Extra is licensed under the GNU Lesser General Public License v3.0, the same licence as the mod it is ported from. The full terms are in [LICENSE](https://github.com/aspctt/paxi-extra/blob/main/LICENSE).
+Paxi Extra is licensed under the GNU Lesser General Public License v3.0, like the mod it is ported from. The full terms are in [LICENSE](https://github.com/aspctt/paxi-extra/blob/main/LICENSE).
 
 ### Credits
 
-Paxi Extra is a port of [Paxi Plus](https://modrinth.com/mod/paxiplus) by Lancet_, with contributions from Fyoncle, renamed to keep the two projects apart. Paxi itself is by YUNGNICKYOUNG.
+Paxi Extra is a port of [Paxi Plus](https://modrinth.com/mod/paxiplus) by Lancet_, which Fyoncle also contributed to. It was renamed to keep the two projects apart. Paxi itself is by YUNGNICKYOUNG.
