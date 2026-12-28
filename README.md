@@ -51,7 +51,7 @@ List the packs you want in the order you want them, and nothing else gets force-
 
 Later in the list wins. Anything above `--user--` sits under the packs you picked yourself, while anything below it sits on top of them. Leave `--user--` out and everything stays on top, the way Paxi normally does it.
 
-A built-in pack is listed by its ID, like `mod/somemod` above. You can find it in the mod's source, guess it or install [Resource Pack Overrides](https://modrinth.com/mod/resource-pack-overrides) and hold **D** on the resource pack screen to see the ID of every pack. `fabric` and `mod_resources` can be ordered too, if you want every mod's assets at one spot in the stack.
+A built-in pack is listed by its ID, like `mod/somemod` above. You can find it in the mod's source, guess it or install [Resource Pack Overrides](https://modrinth.com/mod/resource-pack-overrides) and hold **D** on the resource pack screen to see the ID of every pack. To put every mod's assets at one spot in the stack, list `mod_resources` on NeoForge or `fabric` on Fabric 1.21.1. Fabric has no such pack on 26.1 and always keeps the mods' assets right above the vanilla ones.
 
 **Listing `fabric` and other built-in packs is optional.** One you leave out of the load order loads the way it always has.
 
