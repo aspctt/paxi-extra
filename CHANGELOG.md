@@ -7,6 +7,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.2.2] - 2026-12-28
+
 ### Fixed
 
 - Packs listed above `--user--` no longer end up underneath every mod's own assets, which overrode them ([#1](https://github.com/aspctt/paxi-extra/issues/1))
@@ -38,6 +40,7 @@ First release as Paxi Extra, continuing [Paxi Plus](https://modrinth.com/mod/pax
 - The backport for loading packs from any folder, which Paxi has done on its own since 1.21
 - Hiding the reorder arrows on Paxi packs, back in 1.2.1
 
-[Unreleased]: https://github.com/aspctt/paxi-extra/compare/1.2.1...HEAD
+[Unreleased]: https://github.com/aspctt/paxi-extra/compare/1.2.2...HEAD
+[1.2.2]: https://github.com/aspctt/paxi-extra/compare/1.2.1...1.2.2
 [1.2.1]: https://github.com/aspctt/paxi-extra/compare/1.2.0...1.2.1
 [1.2.0]: https://github.com/aspctt/paxi-extra/releases/tag/1.2.0
