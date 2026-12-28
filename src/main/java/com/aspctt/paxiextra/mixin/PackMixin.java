@@ -1,6 +1,7 @@
 package com.aspctt.paxiextra.mixin;
 
 import com.aspctt.paxiextra.interfaces.PackTricks;
+import com.aspctt.paxiextra.util.PaxiExtraPacks;
 import net.minecraft.server.packs.PackSelectionConfig;
 import net.minecraft.server.packs.repository.Pack;
 import org.spongepowered.asm.mixin.Mixin;
@@ -30,8 +31,12 @@ public class PackMixin implements PackTricks {
     /**
      * Paxi packs are inserted at the top, which puts them above everything the player selected themselves.
      * A pack listed before the {@code --user--} entry in the load order is meant to sit underneath those
-     * instead, so it is placed before the first top pack that is not itself one of these. Packs marked this
-     * way keep their order relative to each other, because the scan walks past them.
+     * instead, so it is placed right before the first pack the player selected. Packs marked this way keep
+     * their order relative to each other, because the scan walks past them.
+     *
+     * <p>The scan has to walk past the mods' own packs as well. Those default to the top too, so stopping at
+     * the first top pack put these underneath every mod, and a mod's own assets then overrode the packs that
+     * were listed to change them.
      */
     @Mixin(Pack.Position.class)
     public static abstract class PackPositionMixin {
@@ -45,17 +50,16 @@ public class PackMixin implements PackTricks {
                 return;
             }
 
-            int index;
-            for (index = 0; index < list.size(); index++) {
-                if (list.get(index) instanceof Pack other
-                        && other.getDefaultPosition() == Pack.Position.TOP
-                        && !((PackTricks) other).paxiExtra$isBelowUserPacks()) {
-                    break;
+            for (int index = 0; index < list.size(); index++) {
+                if (list.get(index) instanceof Pack other && PaxiExtraPacks.isPlayerPack(other)) {
+                    list.add(index, element);
+                    cir.setReturnValue(index);
+                    return;
                 }
             }
 
-            list.add(index, element);
-            cir.setReturnValue(index);
+            // The player selected nothing, so there is nothing to sit underneath and the usual top is right.
+            // Paxi inserts in load order, so whatever is listed after the marker still lands above this.
         }
     }
 }

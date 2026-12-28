@@ -28,14 +28,21 @@ stonecutter parameters {
     swaps["minecraft"] = "\"${node.metadata.version}\";"
 
     // Which loader this target builds for, so the handful of places the two genuinely differ can say so
-    // inline. Everything else, all six mixins included, compiles for both unchanged.
+    // inline. Everything else compiles for both unchanged, apart from what sits in a package named after
+    // its loader, which the other loader's build script leaves out.
     val fabric = node.metadata.project.endsWith("-fabric")
     constants.put("fabric", fabric)
     constants.put("neoforge", !fabric)
 
-    // No replacements yet. Every Minecraft and Paxi class this mod touches has the same shape on both
-    // Minecraft versions, so a rename that arrives later belongs here, and anything that changes arity,
-    // arguments or semantics belongs in an inline `//? if` where it is visible.
+    // Renames belong here, and anything that changes arity, arguments or semantics belongs in an inline
+    // `//? if` where it is visible. Every Minecraft and Paxi class this mod touches has the same shape on
+    // both Minecraft versions, so the only one is Fabric API's, which renamed its pack sorting helper.
+    replacements.string(node.metadata.parsed >= "26.1") {
+        replace(
+            "net.fabricmc.fabric.impl.resource.loader.ModResourcePackUtil",
+            "net.fabricmc.fabric.impl.resource.pack.ModPackResourcesUtil",
+        )
+    }
 }
 
 // Releasing. `./gradlew publishMods` puts every target on Modrinth and CurseForge and attaches each jar to

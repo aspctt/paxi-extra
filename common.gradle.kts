@@ -30,13 +30,15 @@ repositories {
 
 // Listed here rather than in the template because a nested mixin is named with a "$", which the template
 // engine would read as the start of a placeholder.
-val mixins = listOf(
+val mixins = listOfNotNull(
     "PackMixin",
     "PackMixin\$PackPositionMixin",
     "PackRepositoryMixin",
     "PaxiRepositorySourceMixin",
     "accessor.FolderRepositorySourceAccessor",
     "accessor.PackAccessor",
+    // Fixes up Fabric API's own pack sorting, so the NeoForge build leaves its package out
+    "fabric.FabricPackRepositoryMixin".takeIf { prop("mod_loader") == "fabric" },
 ).joinToString(",\n    ") { "\"" + it + "\"" }
 
 // PackSelectionModel is the pack screen, so this one is client only and belongs in its own

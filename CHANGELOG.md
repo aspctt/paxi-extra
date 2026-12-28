@@ -7,6 +7,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Fixed
+
+- Packs listed above `--user--` no longer end up underneath every mod's own assets, which overrode them ([#1](https://github.com/aspctt/paxi-extra/issues/1))
+- Listing `fabric` now moves every mod's assets along with it, the way `mod_resources` already did on NeoForge. Only the empty `fabric` entry moved before, and the assets stayed behind
+
 ## [1.2.1] - 2026-09-10
 
 ### Changed

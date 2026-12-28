@@ -20,6 +20,21 @@ public final class PaxiExtraPacks {
     }
 
     /**
+     * Whether a pack is one the player selected, which is what the {@code --user--} entry stands for. That is
+     * any pack the pack screen lets them turn on and off, so a mod's optional built-in pack counts. Packs the
+     * game forces on do not, and those are the mods' own packs and everything Paxi loads.
+     */
+    public static boolean isPlayerPack(Pack pack) {
+        //? if neoforge {
+        if (pack.isHidden()) {
+            // NeoForge only requires the mod_resources root. The mods' packs underneath it are merely hidden.
+            return false;
+        }
+        //?}
+        return pack.getDefaultPosition() == Pack.Position.TOP && !pack.isRequired();
+    }
+
+    /**
      * Re-creates a pack another source contributed, under Paxi's pack source and forced on, so the load
      * order can position a pack that ships inside a mod. The copy carries the original's resources and
      * metadata across, so nothing is read a second time and a pack that supplies its metadata in code is
